@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" role="img" aria-label="Boot chain from firmware to login">
+  <rect width="760" height="170" rx="12" fill="#EEF2F6"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#17212B">
+    <rect x="20"  y="45" width="130" height="64" rx="10" fill="#CFE3F5"/><text x="85"  y="82">Firmware</text>
+    <rect x="175" y="45" width="130" height="64" rx="10" fill="#BBD8F0"/><text x="240" y="82">Bootloader</text>
+    <rect x="330" y="45" width="130" height="64" rx="10" fill="#F5CE82"/><text x="395" y="82">Kernel</text>
+    <rect x="485" y="45" width="130" height="64" rx="10" fill="#C6E8D2"/><text x="550" y="82">systemd</text>
+    <rect x="640" y="45" width="100" height="64" rx="10" fill="#DDE3E8"/><text x="690" y="82">Login</text>
+  </g>
+  <g stroke="#5C6975" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M152 77h20"/><path d="M307 77h20"/><path d="M462 77h20"/><path d="M617 77h20"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#5C6975">
+    <text x="85" y="132">UEFI / BIOS</text><text x="240" y="132">GRUB</text><text x="395" y="132">initramfs</text><text x="550" y="132">PID 1</text>
+  </g>
+</svg>

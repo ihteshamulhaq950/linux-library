@@ -81,3 +81,14 @@ registerBlock("quiz", function(b){
 
 /* ---- Layout: place blocks side by side ---- */
 registerBlock("row", function(b){ return '<div class="cols" style="--cols:'+(b.cols||b.blocks.length)+'">'+renderBlocks(b.blocks)+'</div>'; });
+
+/* ---- Images ----
+   {type:"image", src:"images/name.png", alt:"What the picture shows", caption:"Optional", size:"small|medium|full"}
+   Put files in the images/ folder. alt is required (accessibility). https:// links also work. */
+registerBlock("image", function(b){
+  if (!b.alt) throw new Error("alt text is required");
+  var src = String(b.src || "");
+  if (!/^(images\/[\w\-.\/]+|https:\/\/\S+)$/i.test(src)) throw new Error("src must start with images/ or https://");
+  return '<figure class="blk img '+esc(b.size || "full")+'"><a href="'+esc(src)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(src)+'" alt="'+esc(b.alt)+'" loading="lazy" decoding="async"></a>'+
+    (b.caption ? '<figcaption>'+inline(b.caption)+'</figcaption>' : '')+'</figure>';
+});

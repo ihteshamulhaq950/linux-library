@@ -3,7 +3,7 @@
 Copy everything between the lines, fill in the three [BRACKETS], and paste it to any AI.
 It returns two small pieces:
   A. the lesson file: save it as `lessons/tNN.js` (NN = topic number, two digits, e.g. `t12.js`)
-  B. one manifest line: replace that topic's title in `data/parts.js` with it
+  B. one manifest line: it replaces (or is added as) that topic's line in `data/parts.js`
 Reload the page. Only that lesson file is fetched when someone opens the topic.
 
 ------------------------------------------------------------
@@ -11,7 +11,7 @@ Reload the page. Only that lesson file is fetched when someone opens the topic.
 You are writing one short technical lesson for a Linux learning site.
 Return TWO code blocks and nothing else (no explanation).
 
-TOPIC NUMBER: [e.g. 12]
+TOPIC ID: [e.g. 12]
 TOPIC TITLE: [e.g. Disk and Block Device Management]
 SUBTOPICS TO COVER: [paste the bullet list from my roadmap]
 
@@ -23,8 +23,8 @@ addLesson(12, {
 });
 
 BLOCK B, one manifest entry to paste into data/parts.js:
-{title:"Disk and Block Device Management", ready:true, summary:"One sentence, under 110 characters.", level:"Beginner", minutes:5, tags:["storage"]},
-(level is Beginner, Intermediate or Advanced; minutes is an honest reading time from 3 to 7)
+{id:12, title:"Disk and Block Device Management", ready:true, summary:"One sentence, under 110 characters.", level:"Beginner", minutes:5, tags:["storage"]},
+(keep the same id. level is Beginner, Intermediate or Advanced; minutes is an honest reading time from 3 to 7)
 
 AVAILABLE BLOCKS (use only these, in this exact shape):
 {type:"heading",   title:"Section name"}
@@ -43,6 +43,7 @@ AVAILABLE BLOCKS (use only these, in this exact shape):
 {type:"note",      kind:"tip|info|warn|danger", text:"One or two sentences."}
 {type:"quiz",      question:"...", options:["a","b","c","d"], answer:1, explain:"Why."}   // answer = index, starting at 0
 {type:"faq",       title:"Common questions", items:[["Question?","Answer."]]}
+{type:"image",     src:"images/name.png", alt:"What the picture shows", caption:"Optional.", size:"medium"}   // only if I provide the image file name
 {type:"row",       cols:2, blocks:[ ...two blocks side by side... ]}
 
 STRUCTURE TO FOLLOW:

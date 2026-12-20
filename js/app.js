@@ -2,21 +2,24 @@
    Home        -> data/parts.js only (titles and light metadata)
    Part page   -> nothing extra (summaries come from the same manifest)
    Lesson page -> exactly one file: lessons/tNN.js                      */
-var PER_PAGE = 8, TOPICS = [], count = 0;
+var PER_PAGE = 8, TOPICS = [], BYID = {}, maxId = 0;
+PARTS.forEach(function(p){ p.topics.forEach(function(t){ if (t && t.id > maxId) maxId = t.id; }); });
 PARTS.forEach(function(p, i){
   p.no = i + 1;
   p.topics = p.topics.map(function(t){
     if (typeof t === "string") t = {title: t};
-    count++; t.no = count; t.part = p; TOPICS.push(t); return t;
+    if (t.id == null) t.id = ++maxId;   /* temporary id: write a permanent one in data/parts.js */
+    t.part = p; TOPICS.push(t); BYID[t.id] = t; return t;
   });
 });
+(function(){ var seen = {}; TOPICS.forEach(function(t){ if (seen[t.id]) console.warn("Duplicate topic id " + t.id + ": " + t.title); seen[t.id] = 1; }); console.info("Next free topic id: " + (maxId + 1) + " (" + TOPICS.length + " topics, " + PARTS.length + " parts)"); })();
 var app = document.getElementById("app"), q = document.getElementById("q");
 var done = {}; try { done = JSON.parse(localStorage.getItem("linux-done") || "{}") || {}; } catch (e) {}
 function save(){ try { localStorage.setItem("linux-done", JSON.stringify(done)); } catch (e) {} }
 function hue(i){ return (i * 18 + 200) % 360; }
 function pad(n){ return ("0" + n).slice(-2); }
 function lessonSrc(no){ return "lessons/t" + pad(no) + ".js"; }
-function partDone(p){ return p.topics.filter(function(t){ return done[t.no]; }).length; }
+function partDone(p){ return p.topics.filter(function(t){ return done[t.id]; }).length; }
 function partReady(p){ return p.topics.filter(function(t){ return t.ready; }).length; }
 function notFound(){ app.innerHTML = '<p class="empty">That page does not exist. <a href="#/">Back to all parts</a>.</p>'; }
 
@@ -49,7 +52,7 @@ function home(){
 function topicRow(t, showPart){
   var sub = showPart ? "Part "+t.part.no+": "+esc(t.part.title) : esc(t.summary || "Lesson not written yet");
   var meta = t.ready && t.minutes ? ' <span class="rs">· '+t.minutes+' min</span>' : '';
-  return '<li><a class="row" style="--h:'+hue(t.part.no)+'" href="#/t/'+t.no+'"><span class="no">'+t.no+'</span><span class="rt">'+esc(t.title)+meta+'<br><span class="rs">'+sub+'</span></span><span class="tag '+(done[t.no]?'done">Done':(t.ready?'ok">Ready':'">Soon'))+'</span></a></li>';
+  return '<li><a class="row" style="--h:'+hue(t.part.no)+'" href="#/t/'+t.id+'"><span class="no">'+t.id+'</span><span class="rt">'+esc(t.title)+meta+'<br><span class="rs">'+sub+'</span></span><span class="tag '+(done[t.id]?'done">Done':(t.ready?'ok">Ready':'">Soon'))+'</span></a></li>';
 }
 
 function partPage(no, page){
@@ -72,13 +75,13 @@ function lessonBody(meta, L, h){
 }
 
 function lesson(no){
-  var t = TOPICS[no - 1]; if (!t) return notFound();
+  var t = BYID[no]; if (!t) return notFound();
   if (t.ready && loaded[lessonSrc(no)] !== true) return later(lessonSrc(no), function(){ lesson(no); });
-  var L = t.ready ? LESSONS[no] : null, prev = TOPICS[no - 2], next = TOPICS[no];
+  var L = t.ready ? LESSONS[no] : null, ix = TOPICS.indexOf(t), prev = TOPICS[ix - 1], next = TOPICS[ix + 1];
   document.title = t.title + " | Linux Master Roadmap";
   var body = L ? lessonBody(t, L, hue(t.part.no)) : '<div class="blk"><p>This lesson is not written yet. Create <code>'+lessonSrc(no)+'</code> with <code>addLesson('+no+', { blocks: [...] })</code>, then set <code>ready:true</code> and a summary for this topic in <code>data/parts.js</code>.</p></div>';
   app.innerHTML = '<div class="crumbs"><a href="#/">All parts</a> / <a href="#/part/'+t.part.no+'">Part '+t.part.no+'</a> / Topic '+no+'</div><h1>'+esc(t.title)+'</h1>'+(t.summary?'<p class="lede">'+esc(t.summary)+'</p>':'')+body+
-   '<div class="pager"><a class="btn" href="'+(prev?'#/t/'+prev.no:'#/')+'"'+(prev?'':' aria-disabled="true"')+'>Previous: '+(prev?esc(prev.title):'none')+'</a><button class="btn'+(done[no]?'':' primary')+'" id="mark" type="button">'+(done[no]?'Marked done. Undo':'Mark as done')+'</button><a class="btn" href="'+(next?'#/t/'+next.no:'#/')+'"'+(next?'':' aria-disabled="true"')+'>Next: '+(next?esc(next.title):'none')+'</a></div>';
+   '<div class="pager"><a class="btn" href="'+(prev?'#/t/'+prev.id:'#/')+'"'+(prev?'':' aria-disabled="true"')+'>Previous: '+(prev?esc(prev.title):'none')+'</a><button class="btn'+(done[no]?'':' primary')+'" id="mark" type="button">'+(done[no]?'Marked done. Undo':'Mark as done')+'</button><a class="btn" href="'+(next?'#/t/'+next.id:'#/')+'"'+(next?'':' aria-disabled="true"')+'>Next: '+(next?esc(next.title):'none')+'</a></div>';
   document.getElementById("mark").onclick = function(){ if (done[no]) delete done[no]; else done[no] = 1; save(); lesson(no); };
 }
 

@@ -82,3 +82,9 @@ summary{cursor:pointer;font-weight:500}details p{margin-top:8px}
 .btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
 @media (max-width:720px){.cols,.cmp{grid-template-columns:1fr}}
 @media (max-width:520px){.wrap{padding:24px 16px 56px}.search{margin-left:0;max-width:none}dl{grid-template-columns:1fr}}
+/* image block */
+.img{margin:0;text-align:center}
+.img a{display:block}
+.img img{max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto}
+.img.small img{max-width:320px}.img.medium img{max-width:560px}
+.img figcaption{color:var(--muted);font-size:.9rem;margin-top:10px}
