@@ -1,8 +1,8 @@
-/* LESSON TEMPLATE. Not loaded by the site. Copy this file to lessons/tNN.js
-   (NN = the topic id, two digits), change the number below, and fill in the blocks.
+/* LESSON TEMPLATE. Not loaded by the site. Copy this file to
+   lessons/<part-slug>/<topic-slug>.js, set the topic ID below, and fill in the blocks.
    Title, summary, level and minutes go in data/parts.js, not here.
-   Every block type is demonstrated in lessons/showcase.js. */
-addLesson(0, {
+   Every block type is demonstrated in lessons/examples/showcase.js. */
+addLesson("1.1", {
   blocks: [
     {type:"def", term:"The main concept", text:"One to three sentences that define it."},
     {type:"heading", title:"How it works"},

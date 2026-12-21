@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+  <title id="title">Linux user and kernel boundary</title>
+  <desc id="desc">Applications request services through system calls. Kernel subsystems manage hardware.</desc>
+  <rect width="760" height="340" rx="18" fill="#f4f7fb"/>
+  <g font-family="sans-serif" text-anchor="middle">
+    <rect x="150" y="24" width="460" height="58" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="380" y="59" font-size="22" fill="#172554">Applications · user space</text>
+    <path d="M380 84v34m-10-10 10 10 10-10" fill="none" stroke="#334155" stroke-width="3"/>
+    <rect x="150" y="122" width="460" height="58" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="380" y="157" font-size="22" fill="#422006">System-call boundary</text>
+    <path d="M380 182v34m-10-10 10 10 10-10" fill="none" stroke="#334155" stroke-width="3"/>
+    <rect x="80" y="220" width="600" height="58" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="380" y="255" font-size="22" fill="#14532d">Linux kernel · scheduler · memory · drivers</text>
+    <path d="M380 280v30m-10-10 10 10 10-10" fill="none" stroke="#334155" stroke-width="3"/>
+    <text x="380" y="332" font-size="20" fill="#334155">CPU · RAM · storage · network devices</text>
+  </g>
+</svg>

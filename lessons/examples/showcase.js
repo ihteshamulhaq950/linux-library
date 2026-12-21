@@ -9,7 +9,7 @@ addLesson("showcase", {
     {type:"def", term:"Boot process", text:"The chain of steps from pressing the power button to a working login prompt. Each stage loads the next one, until the kernel and `systemd` are in charge."},
     {type:"text", title:"A short blog paragraph", text:"Think of booting as a relay race. The **firmware** wakes up the hardware, the **bootloader** finds the kernel, and the **kernel** starts the first process.\n\nLinks work too: see the [Linux kernel archive](https://www.kernel.org) for releases."},
     {type:"diagram", title:"Boot chain", art:"Power on\n   |\n   v\nFirmware (BIOS / UEFI)  -- POST, finds boot device\n   |\n   v\nBootloader (GRUB)       -- loads kernel + initramfs\n   |\n   v\nKernel                  -- mounts root filesystem\n   |\n   v\nsystemd (PID 1)         -- starts services, then login", caption:"Each arrow is a hand-off. If one stage fails, later stages never run."},
-    {type:"image", src:"images/boot-chain.svg", alt:"Five boxes in a row: firmware, bootloader, kernel, systemd and login, joined by arrows.", caption:"An image block. Files live in the images/ folder; size can be small, medium or full.", size:"medium"},
+    {type:"image", src:"images/examples/boot-chain.svg", alt:"Five boxes in a row: firmware, bootloader, kernel, systemd and login, joined by arrows.", caption:"An image block. Topic images belong in their matching part/topic folder; size can be small, medium or full.", size:"medium"},
 
     {type:"heading", title:"2. Key ideas"},
     {type:"row", cols:2, blocks:[

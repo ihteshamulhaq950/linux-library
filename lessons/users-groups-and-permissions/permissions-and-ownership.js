@@ -1,6 +1,6 @@
-/* Lesson 20: only the content blocks live here. Title, summary, level and
-   minutes live in data/parts.js. See lessons/showcase.js for every block type. */
-addLesson(20, {
+/* Permissions and ownership lesson. Title, summary, level and
+   minutes live in data/parts.js. See lessons/examples/showcase.js for every block type. */
+addLesson("5.6", {
   blocks: [
     {type:"def", term:"Permission", text:"A rule on each file saying who may **read** (r), **write** (w) or **execute** (x) it. Rules apply separately to the owner (user), the owner’s group, and everyone else (others)."},
     {type:"table", head:["Number","Symbol","Meaning"], rows:[["4","r--","Read"],["2","-w-","Write"],["1","--x","Execute"],["7","rwx","Read, write, execute"],["6","rw-","Read, write"],["5","r-x","Read, execute"]]},

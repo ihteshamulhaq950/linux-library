@@ -83,8 +83,8 @@ registerBlock("quiz", function(b){
 registerBlock("row", function(b){ return '<div class="cols" style="--cols:'+(b.cols||b.blocks.length)+'">'+renderBlocks(b.blocks)+'</div>'; });
 
 /* ---- Images ----
-   {type:"image", src:"images/name.png", alt:"What the picture shows", caption:"Optional", size:"small|medium|full"}
-   Put files in the images/ folder. alt is required (accessibility). https:// links also work. */
+   {type:"image", src:"images/<part-slug>/<topic-slug>/name.png", alt:"What the picture shows", caption:"Optional", size:"small|medium|full"}
+   Put files in the matching slug-based part/topic folder under images/. alt is required (accessibility). https:// links also work. */
 registerBlock("image", function(b){
   if (!b.alt) throw new Error("alt text is required");
   var src = String(b.src || "");
